@@ -98,7 +98,7 @@ class Doppler_For_Learnpress_Admin {
 	}
 
 	public function set_origin() {
-		if(method_exists($this->doppler_service,set_origin)){
+		if(method_exists($this->doppler_service,'set_origin')){
 			$this->doppler_service->set_origin('LearnPress');
 		}
 	}
