@@ -370,9 +370,9 @@ class Doppler_For_Learnpress_Admin {
 	 */
   	private function get_students() {
 		global $wpdb;
-		$query = "SELECT u.user_email, u.user_nicename FROM wp_posts p 
-		JOIN wp_postmeta pm ON p.ID = pm.post_id
-		JOIN wp_users u ON u.id = pm.meta_value
+		$query = "SELECT u.user_email, u.user_nicename FROM $wpdb->posts p 
+		JOIN {$wpdb->prefix}postmeta pm ON p.ID = pm.post_id
+		JOIN {$wpdb->prefix}users u ON u.id = pm.meta_value
 		WHERE p.post_type = 'lp_order'AND
 		p.post_status = 'lp-completed' AND
 		pm.meta_key = '_user_id'
