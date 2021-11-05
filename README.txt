@@ -13,5 +13,11 @@ Submit your LearnPress Students to a Doppler List.
 
 == Changelog ==
 
+= 1.0.6 =
+* Feature: Segment students by course taken. (does not include guest students and free courses)
+
+= 1.0.5 =
+* Update readme.txt  Tested up to: 5.2.4 ,  Requires PHP: 5.6.4 Stable tag: 1.0.4 
+
 = 1.0.4 =
 * Fix: When there are no students, skip synch and select list anyway.
