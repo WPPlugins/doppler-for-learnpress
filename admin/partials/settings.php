@@ -4,89 +4,80 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 ?>
 
-<div class="dplr-tab-content dplr-learnpress-tab">
+<div>
+    <div class="dp-rowflex">
+        <header class="hero-banner">
+            <div class="dp-container">
+                <div class="dp-rowflex">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+                        <h2><?php _e('List Synchronization','doppler-for-learnpress');?></h2>
+                    </div>
+                    <div class="col-sm-7">
+                        <p><?php
+                            if(!empty($subscribers_lists['buyers'])){
+                                _e('As they enroll in a course, your Subscribers will be automatically sent to the selected Doppler List.', 'doppler-for-learnpress');
+                            }else{
+                                if(empty($lists)){
+                                    _e('You currently have no Doppler Lists created. Create a List in Doppler by entering a List name and pressing Create List.','doppler-for-learnpress');
+                                }else{
+                                    _e('Select the Doppler List where you want to import Subscribers of your courses. When synchronized, those customers already registered and future customers will be sent automatically.', 'doppler-for-learnpress');
+                                }
+                            }
+                            ?>
+                        </p>
+                    </div>
+                </div>
+                <span class="arrow"></span>
+            </div>
+        </header>
+        <?php $this->display_success_message() ?>
 
-    <?php $this->display_success_message() ?>
+        <?php $this->display_error_message() ?>
 
-    <?php $this->display_error_message() ?>
-
-    <div id="showSuccessResponse" class="messages-container info d-none">
-    </div>
-
-    <div id="showErrorResponse" class="messages-container blocker d-none">
-    </div>
-
-    <div class="d-flex flex-row">
-
-        <div class="col-68">
-            <p class="size-medium mt10" id="dplr-settings-text">
-                <?php
-                if(!empty($subscribers_lists['buyers'])){
-                    _e('As they enroll in a course, your Subscribers will be automatically sent to the selected Doppler List.', 'doppler-for-learnpress');
-                }else{
-                    if(empty($lists)){
-                        _e('You currently have no Doppler Lists created. Create a List in Doppler by entering a List name and pressing Create List.','doppler-for-learnpress');
-
-                    }else{
-                        _e('Select the Doppler List where you want to import Subscribers of your courses. When synchronized, those customers already registered and future customers will be sent automatically.', 'doppler-for-learnpress');
-                    }
-                }
-                ?>
-            </p>
+        <div id="showSuccessResponse" class="messages-container info d-none">
         </div>
-        <div class="flex-grow-1">
-            <form id="dplr-form-list-new" class="text-right" action="" method="post">
 
-                <input type="text" value="" class="d-inline-block"  maxlength="100" placeholder="<?php _e('Write the List name', 'doppler-for-learnpress')?>"/>
-
-                <button id="dplrlp-save-list" class="dp-button dp-button--inline button-medium primary-green" disabled="disabled">
-                    <?php _e('Create List', 'doppler-form') ?>
-                </button>
-
+        <div id="showErrorResponse" class="messages-container blocker d-none">
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-12 panel dp-box-shadow p-b-12">
+            <form id="dplr-lp-form-list" action="" method="post">
+                <?php wp_nonce_field( 'map-lists' );?>
+                <div class="awa-form">
+                    <label><?php _e('Doppler List to send Subscribers', 'doppler-for-learnpress') ?></label>
+                    <div class="dp-select m-b-6">
+                        <span class="dropdown-arrow"></span>
+                        <select name="dplr_learnpress_subscribers_list[buyers]" aria-invalid="false">
+                            <option value="">
+                                <?php _e('Select', 'doppler-for-learnpress')?>
+                            </option>
+                            <?php 
+                            if(!empty($lists)){
+                                foreach($lists as $k=>$v){
+                                    ?>
+                                    <option value="<?php echo esc_attr($k)?>" 
+                                        <?php if(!empty($subscribers_lists['buyers']) && $subscribers_lists['buyers']==$k) echo 'selected' ?>
+                                        data-subscriptors="<?php echo esc_attr($v['subscribersCount'])?>">
+                                        <?php echo esc_html($v['name'])?>
+                                    </option>
+                                    <?php
+                                }
+                            }   
+                            ?>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex justify-end">
+                    <button id="dplr-lp-clear" class="dp-button button-medium primary-grey m-r-18" <?php echo empty($subscribers_lists['buyers'])? 'disabled' : '' ?>>
+                        <?php _e('Clear selection', 'doppler-for-learnpress') ?>
+                    </button>
+                    <button id="dplr-lp-lists-btn" class="dp-button button-medium primary-green">
+                        <?php _e('Sync', 'doppler-for-learnpress') ?>
+                    </button>
+                </div>
             </form>
         </div>
-        
+        <?php
+        require_once('courses-mapping.php');
+        ?>
     </div>
-
-    <form id="dplr-lp-form-list" action="" method="post">
-
-        <?php wp_nonce_field( 'map-lists' );?>         
-        <p>
-            <label><?php _e('Doppler List to send Subscribers', 'doppler-for-learnpress') ?></label>
-            <select name="dplr_learnpress_subscribers_list[buyers]" class="dplr-lp-lists">
-            <option value=""><?php _e('Select', 'doppler-for-learnpress')?></option>
-            <?php 
-            if(!empty($lists)){
-                foreach($lists as $k=>$v){
-                    ?>
-                    <option value="<?php echo esc_attr($k)?>" 
-                        <?php if(!empty($subscribers_lists['buyers']) && $subscribers_lists['buyers']==$k) echo 'selected' ?>
-                        data-subscriptors="<?php echo esc_attr($v['subscribersCount'])?>">
-                        <?php echo esc_html($v['name'])?>
-                    </option>
-                    <?php
-                }
-            }   
-            ?>
-            </select>
-        </p>
-
-        <p class="d-flex justify-end">
-
-            <button id="dplr-lp-clear" class="dp-button button-medium primary-grey" <?php echo empty($subscribers_lists['buyers'])? 'disabled' : '' ?>>
-                <?php _e('Clear selection', 'doppler-for-learnpress') ?>
-            </button>
-        
-            <button id="dplr-lp-lists-btn" class="dp-button button-medium primary-green ml-1">
-                <?php _e('Sync', 'doppler-for-learnpress') ?>
-            </button>
-
-        </p>
-
-    </form>
-
-    <?php
-    require_once('courses-mapping.php');
-    ?>
-
 </div>

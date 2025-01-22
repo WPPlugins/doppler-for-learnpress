@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Blank WordPress Pot v1.0.0\n"
 "Report-Msgid-Bugs-To: Translator Name <translations@example.com>\n"
-"POT-Creation-Date: 2020-04-27 10:02-0300\n"
+"POT-Creation-Date: 2024-10-05 12:19-0300\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Your Team <translations@example.com>\n"
@@ -20,18 +20,18 @@ msgstr ""
 "esc_attr_e;esc_attr_x:1,2c;esc_attr__;_ex:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;"
 "_x:1,2c;_n:1,2;_n_noop:1,2;__ngettext:1,2;__ngettext_noop:1,2;_c,_nc:4c,1,2\n"
 "X-Poedit-Basepath: ..\n"
-"X-Generator: Poedit 1.7.5\n"
+"X-Generator: Poedit 3.5\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: admin/class-doppler-for-learnpress-admin.php:145
+#: admin/class-doppler-for-learnpress-admin.php:157
 msgid "We're synchronizing your Subscribers with your Doppler List."
 msgstr "Estamos sincronizando tus Suscriptores con tu Lista de Doppler."
 
-#: admin/class-doppler-for-learnpress-admin.php:146
+#: admin/class-doppler-for-learnpress-admin.php:158
 msgid "The List has been created correctly."
 msgstr "La Lista fue creada correctamente."
 
-#: admin/class-doppler-for-learnpress-admin.php:147
+#: admin/class-doppler-for-learnpress-admin.php:159
 msgid ""
 "Select the Doppler List where you want to import Subscribers of your course. "
 "When synchronized, those customers already registered and future customers "
@@ -41,7 +41,7 @@ msgstr ""
 "tu Curso. Al sincronizarlas, se enviarán automáticamente los que ya están "
 "inscriptos y los futuros clientes."
 
-#: admin/class-doppler-for-learnpress-admin.php:153
+#: admin/class-doppler-for-learnpress-admin.php:165
 msgid ""
 "Ouch! <strong>Doppler for LearnPress</strong> requires the <a href=\"https://"
 "wordpress.org/plugins/doppler-form/\">Doppler Forms</a> plugin to be "
@@ -51,7 +51,7 @@ msgstr ""
 "plugin <a href=\"https://wordpress.org/plugins/doppler-form/\">Formularios "
 "Doppler</a> instalado y activo."
 
-#: admin/class-doppler-for-learnpress-admin.php:156
+#: admin/class-doppler-for-learnpress-admin.php:168
 #, php-format
 msgid ""
 "Ouch! <strong>Doppler for LearnPress</strong> requires at least "
@@ -59,61 +59,73 @@ msgid ""
 "php\">upgrade</a> Doppler Forms."
 msgstr ""
 "Ouch! <strong>Doppler para LearnPress</strong> requiere tener activa al "
-"menos la versión de <strong>Doppler Forms v%s</strong>. Por favor <a href="
-"\"%splugins.php\">actualiza</a> Doppler Forms."
+"menos la versión de <strong>Doppler Forms v%s</strong>. Por favor <a "
+"href=\"%splugins.php\">actualiza</a> Doppler Forms."
 
-#: admin/class-doppler-for-learnpress-admin.php:207
-#: admin/class-doppler-for-learnpress-admin.php:208
-#: admin/partials/doppler-for-learnpress-admin-display.php:31
+#: admin/class-doppler-for-learnpress-admin.php:219
+#: admin/class-doppler-for-learnpress-admin.php:220
+#: admin/partials/doppler-for-learnpress-admin-display.php:32
 msgid "Doppler for LearnPress"
 msgstr "Doppler para LearnPress"
 
-#: admin/class-doppler-for-learnpress-admin.php:459
+#: admin/class-doppler-for-learnpress-admin.php:500
 msgid ""
 "Ouch! The selected List was deleted from Doppler. Please select another one."
 msgstr ""
 "¡Ouch! La Lista seleccionada fue eliminada en Doppler. Por favor selecciona "
 "otra."
 
+#: admin/class-doppler-for-learnpress-admin.php:522
+msgid "Course already associated"
+msgstr "Curso ya asociado"
+
 #: admin/partials/courses-mapping.php:11
 msgid "Courses Mapping"
 msgstr "Mapeo de Cursos"
 
-#: admin/partials/courses-mapping.php:17
+#: admin/partials/courses-mapping.php:20
 msgid "Select course"
 msgstr "Selecciona Curso"
 
-#: admin/partials/courses-mapping.php:32
+#: admin/partials/courses-mapping.php:41
 msgid "Select List"
 msgstr "Selecciona Lista"
 
-#: admin/partials/courses-mapping.php:46
+#: admin/partials/courses-mapping.php:58
 msgid "Associate List"
 msgstr "Asociar Lista"
 
-#: admin/partials/courses-mapping.php:53
+#: admin/partials/courses-mapping.php:72
 msgid "Course"
 msgstr "Curso"
 
-#: admin/partials/courses-mapping.php:54
+#: admin/partials/courses-mapping.php:75
 msgid "Associated List"
 msgstr "Lista asociada"
 
-#: admin/partials/courses-mapping.php:67
+#: admin/partials/courses-mapping.php:78
+msgid "Actions"
+msgstr "Acciones"
+
+#: admin/partials/courses-mapping.php:90
 msgid "Warning: list is missing"
 msgstr "Atención: la lista no existe"
 
-#: admin/partials/courses-mapping.php:77
-msgid "Are you sure? "
+#: admin/partials/courses-mapping.php:98
+msgid "Delete"
+msgstr "Eliminar"
+
+#: admin/partials/courses-mapping.php:111
+msgid "Are you sure?"
 msgstr "¿Está seguro?"
 
-#: admin/partials/courses-mapping.php:78
+#: admin/partials/courses-mapping.php:112
 msgid ""
 "If you proceed, the Course will no longer send subscriptors to the List."
 msgstr ""
 "Si procede, no se enviarán suscriptores de este Curso a la Lista de Doppler."
 
-#: admin/partials/doppler-for-learnpress-admin-display.php:30
+#: admin/partials/doppler-for-learnpress-admin-display.php:31
 msgid ""
 "https://www.fromdoppler.com/en/?"
 "utm_source=landing&utm_medium=integracion&utm_campaign=wordpress"
@@ -125,7 +137,11 @@ msgstr ""
 msgid "Your List has been syncronized and saved succesfully."
 msgstr "Tu Lista fue sincronizada y guardada con éxito."
 
-#: admin/partials/settings.php:25
+#: admin/partials/settings.php:23
+msgid "List Synchronization"
+msgstr "Sincronización de listas"
+
+#: admin/partials/settings.php:28
 msgid ""
 "As they enroll in a course, your Subscribers will be automatically sent to "
 "the selected Doppler List."
@@ -133,7 +149,7 @@ msgstr ""
 "Cuando se inscriban a un curso, tus Suscriptores serán enviados "
 "automáticamente a la Lista de Doppler seleccionada."
 
-#: admin/partials/settings.php:28
+#: admin/partials/settings.php:31
 msgid ""
 "You currently have no Doppler Lists created. Create a List in Doppler by "
 "entering a List name and pressing Create List."
@@ -141,7 +157,7 @@ msgstr ""
 "Actualmente no tienes Listas de Doppler creadas. Crea una Lista en Doppler "
 "ingresando un nombre para tu Lista y presiona Crear Lista."
 
-#: admin/partials/settings.php:31
+#: admin/partials/settings.php:33
 msgid ""
 "Select the Doppler List where you want to import Subscribers of your "
 "courses. When synchronized, those customers already registered and future "
@@ -151,27 +167,19 @@ msgstr ""
 "tus Cursos. Al sincronizarlas, se enviarán automáticamente los que ya están "
 "inscriptos y los futuros clientes."
 
-#: admin/partials/settings.php:40
-msgid "Write the List name"
-msgstr "Escribe el nombre de la Lista"
-
-#: admin/partials/settings.php:43
-msgid "Create List"
-msgstr "Crear Lista"
-
-#: admin/partials/settings.php:55
+#: admin/partials/settings.php:47
 msgid "Doppler List to send Subscribers"
 msgstr "Lista de Doppler a donde enviar Suscriptores"
 
-#: admin/partials/settings.php:57
+#: admin/partials/settings.php:52
 msgid "Select"
 msgstr "Seleccionar"
 
-#: admin/partials/settings.php:77
+#: admin/partials/settings.php:72
 msgid "Clear selection"
 msgstr "Eliminar selección"
 
-#: admin/partials/settings.php:81
+#: admin/partials/settings.php:75
 msgid "Sync"
 msgstr "Sincronizar"
 
@@ -179,48 +187,22 @@ msgstr "Sincronizar"
 msgid "Settings"
 msgstr "Configuración"
 
-#: doppler-for-learnpress.php:48
-msgid "This plugin requires "
-msgstr "Este plugin requiere que "
+#: includes/class-dependency-checker.php:37
+msgid ""
+"Ouch! Doppler for LearnPress will not work if the following plugins are not "
+"installed and active:"
+msgstr ""
+"¡Ouch! Doppler para LearnPress no funcionará si los siguientes plugins no "
+"están instalados y activos:"
 
-#: doppler-for-learnpress.php:48
-msgid " plugin to be active."
-msgstr " esté activo."
+#~ msgid "Write the List name"
+#~ msgstr "Escribe el nombre de la Lista"
 
-#: includes/class-doppler-for-learnpress-deactivator.php:60
-msgid "Please delete associated campaings in Doppler before deactivating."
-msgstr "Por favor elmine las campañas asociadas antes de desactivar."
+#~ msgid "Create List"
+#~ msgstr "Crear Lista"
 
-#: includes/class-doppler-for-learnpress-deactivator.php:63
-msgid "<strong>Doppler For Learnpress wasn't deactivated.</strong>"
-msgstr "Doppler para Learnpress no fué desactivado."
+#~ msgid "Please delete associated campaings in Doppler before deactivating."
+#~ msgstr "Por favor elmine las campañas asociadas antes de desactivar."
 
-#~ msgid "Select the list you want to populate."
-#~ msgstr ""
-#~ "Selecciona la lista a la cual quieres enviar a tus estudiantes inscriptos."
-
-#~ msgid "Type"
-#~ msgstr "Tipo"
-
-#~ msgid "List Name"
-#~ msgstr "Nombre de la Lista"
-
-#~ msgid "Subscriptors"
-#~ msgstr "Suscriptores"
-
-#~ msgid "Enrolled students"
-#~ msgstr "Estudiantes inscriptos"
-
-#~ msgid "Save"
-#~ msgstr "Guardar"
-
-#~ msgid "Synchronize"
-#~ msgstr "Sincronizar"
-
-#~ msgid "Synchronizing"
-#~ msgstr "Sincronizando"
-
-#~ msgid "<b>Doppler Forms:</b> Connection error. Please contact support."
-#~ msgstr ""
-#~ "<b>Formularios de Doppler:</b> Error de conexión. Por favor contacte a "
-#~ "soporte."
+#~ msgid "<strong>Doppler For Learnpress wasn't deactivated.</strong>"
+#~ msgstr "<strong>Doppler para Learnpress no fué desactivado.</strong>"

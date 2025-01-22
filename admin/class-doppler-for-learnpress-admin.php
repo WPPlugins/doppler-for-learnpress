@@ -106,8 +106,11 @@ class Doppler_For_Learnpress_Admin {
 	public function display_error_message() {
 		if($this->get_error_message()!=''):
 		?>
-		<div id="displayErrorMessage" class="messages-container blocker">
-			<p><?php echo $this->get_error_message(); ?></p>
+		<div id="displayErrorMessage" class="dp-wrap-message dp-wrap-cancel m-b-12">
+			<span class="dp-message-icon"></span>
+			<div class="dp-content-message">
+				<p><?php echo $this->get_error_message(); ?></p>
+			</div>
 		</div>
 		<?php
 		endif;
@@ -116,8 +119,11 @@ class Doppler_For_Learnpress_Admin {
 	public function display_success_message() {
 		if($this->get_success_message()!=''):
 		?>
-		<div id="displaySuccessMessage" class="messages-container info">
-			<p><?php echo $this->get_success_message(); ?></p>
+		<div id="displaySuccessMessage" class="dp-wrap-message dp-wrap-success m-b-12">
+			<span class="dp-message-icon"></span>
+			<div class="dp-content-message">
+				<p><?php echo $this->get_success_message(); ?></p>
+			</div>
 		</div>
 		<?php
 		endif;
@@ -141,10 +147,13 @@ class Doppler_For_Learnpress_Admin {
 	public function enqueue_scripts() {
 		wp_enqueue_script( 'jquery-ui-dialog' );
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/doppler-for-learnpress-admin.js', array( 'jquery', 'jquery-ui-dialog', 'Doppler'), $this->version, false );
+		wp_enqueue_script('doppler-loader', 'https://cdn.fromdoppler.com/mfe-loader/loader-v2.0.0.js', array($this->plugin_name), $this->version, false);
+		wp_enqueue_script('doppler-styles', plugin_dir_url( __FILE__ ) . 'js/doppler-styles.js', array($this->plugin_name, 'doppler-loader'), $this->version, false);
 		wp_localize_script( $this->plugin_name, 'dplrlp_object_string', array( 
-			'Syncrhonizing'   	=> __( 'We\'re synchronizing your Subscribers with your Doppler List.', 'doppler-for-learnpress' ),	
+			'Syncrhonizing'   	=> __( 'We\'re synchronizing your Subscribers with your Doppler List.', 'doppler-for-learnpress' ),
 			'newListSuccess'    => __( 'The List has been created correctly.', 'doppler-for-learnpress'),
-			'selectAList'		=> __( 'Select the Doppler List where you want to import Subscribers of your course. When synchronized, those customers already registered and future customers will be sent automatically.', 'doppler-for-learnpress')							 				
+			'selectAList'		=> __( 'Select the Doppler List where you want to import Subscribers of your course. When synchronized, those customers already registered and future customers will be sent automatically.', 'doppler-for-learnpress'),
+			'DeleteAction'		=> __('Delete', 'doppler-form')
 		) ); 
 	}
 	
@@ -507,7 +516,7 @@ class Doppler_For_Learnpress_Admin {
 		
 		//avoid repeated course/action association.
 		if($assoc_exists){
-			wp_send_json_error(array('error'=>0,'message'=>'Duplicated association'));
+			wp_send_json_error(array('error'=>0,'message'=> __('Course already associated', 'doppler-for-learnpress')));
 		}
 
 		//TODO: action_id is always 1 atm. 
